@@ -30,7 +30,7 @@ cd backend && ../.venv/bin/python -m pytest -q --ignore tests/test_api.py --igno
 cd web && npx tsc --noEmit && npm test && npm run build
 ```
 
-The same checks run on GitHub for every pull request. `tests/test_api.py` and `tests/test_assistant.py` read real figures, so they pass only with every dataset loaded (`python -m naqsha.cli ingest all --keep-going`, see the README). If you have that, run plain `pytest -q`; if not, say in the pull request that those two were not run.
+The same checks run on GitHub for every pull request, on the database image that `deploy/docker-compose.db.yml` starts (`imresamu/postgis:16-3.4`). Use that one: seven river-naming tests fail on the official `postgis/postgis:16-3.4` image, which is built on an older system, and the reason has not been traced yet. `tests/test_api.py` and `tests/test_assistant.py` read real figures, so they pass only with every dataset loaded (`python -m naqsha.cli ingest all --keep-going`, see the README). If you have that, run plain `pytest -q`; if not, say in the pull request that those two were not run.
 
 - Add or update a test for any change in behaviour.
 - Keep the change small and about one thing. No unrelated reformatting.
