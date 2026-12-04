@@ -1,0 +1,38 @@
+name: Suggest a dataset
+description: Propose an openly published dataset about Afghanistan.
+labels: ["dataset"]
+body:
+  - type: input
+    id: publisher
+    attributes:
+      label: Who publishes it
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Where it is published
+    validations:
+      required: true
+  - type: input
+    id: licence
+    attributes:
+      label: Licence or terms of use
+      description: A link to the terms, or the licence name.
+    validations:
+      required: true
+  - type: dropdown
+    id: level
+    attributes:
+      label: Most detailed level
+      options:
+        - Country
+        - Province
+        - District
+        - Points or lines on the map
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: What it contains and how often it changes

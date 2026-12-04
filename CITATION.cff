@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software or the site built from it, please credit it as below."
+title: "Afghanistan Statistics and Geospatial Data"
+abstract: "An independent collection of Afghanistan's public statistics and maps, in English, Dari and Pashto. Every value links to its dataset, publisher, period and verification state."
+type: software
+authors:
+  - family-names: Malakzai
+    given-names: Saeed Ahmad
+url: "https://afghanistan-statistics.vercel.app"
+repository-code: "https://github.com/SaeedAhmadMalakzai/afghanistan-statistics-geospatial-data"
+license: MIT
+date-released: "2026-12-04"
+keywords:
+  - Afghanistan
+  - open data
+  - statistics
+  - GIS
+  - PostGIS
+  - MapLibre

@@ -1,0 +1,7 @@
+# What the public copy's API needs at run time. The versions are the ones the local API runs and is tested with.
+fastapi==0.165.0
+starlette==1.10.0
+pydantic==2.14.4
+psycopg[binary]==3.3.9
+psycopg-pool==3.3.3
+httpx==0.29.0

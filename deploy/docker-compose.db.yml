@@ -1,0 +1,21 @@
+# Local development database: PostgreSQL 16 + PostGIS 3.4 (arm64 build).
+# Bound to 127.0.0.1 only. Credentials come from ../.env (not committed).
+name: naqsha
+services:
+  db:
+    image: imresamu/postgis:16-3.4
+    container_name: naqsha-db
+    restart: unless-stopped
+    env_file: ../.env
+    ports:
+      - "127.0.0.1:5470:5432"
+    volumes:
+      - naqsha-pgdata:/var/lib/postgresql/data
+    command: ["postgres", "-c", "shared_buffers=256MB", "-c", "work_mem=32MB", "-c", "maintenance_work_mem=256MB", "-c", "max_wal_size=2GB", "-c", "jit=off"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U naqsha -d naqsha"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+volumes:
+  naqsha-pgdata:

@@ -1,0 +1,32 @@
+# Secrets and machine-local settings
+.env
+.env.*
+!.env.example
+!.env.site.example
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Node
+node_modules/
+web/dist/
+
+# Downloads, caches, builds, logs, database backups: all rebuilt or fetched, never committed
+data/
+
+# The public copy: assembled by scripts/publish.sh, linked to the host by the Vercel CLI
+deploy/vercel/naqsha/
+deploy/vercel/public/
+deploy/vercel/.vercel/
+deploy/vercel/.env*
+!deploy/vercel/.env.site.example
+# Made from vercel.template.json by scripts/publish.sh: it holds the address of this installation's tile store
+deploy/vercel/vercel.json
+
+.DS_Store
+
+# Private notes of this working copy (the full work log and decision records). Never committed.
+private/

@@ -1,0 +1,4 @@
+{
+  "node/1": ["unjudged", "a note stands where the name should be"],
+  "way/2": ["not_infrastructure", "a road also tagged as a dam"]
+}
