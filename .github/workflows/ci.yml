@@ -43,7 +43,8 @@ jobs:
     timeout-minutes: 20
     services:
       db:
-        image: postgis/postgis:16-3.4
+        # The same image as deploy/docker-compose.db.yml, so the tests run on the database the setup gives you.
+        image: imresamu/postgis:16-3.4
         env:
           POSTGRES_USER: naqsha
           POSTGRES_DB: naqsha
@@ -72,6 +73,8 @@ jobs:
       - name: Create the tables
         working-directory: backend
         run: python -m naqsha.cli migrate
+      - name: Database versions
+        run: python -c "import os, psycopg; print(psycopg.connect(os.environ['NAQSHA_DB_URL']).execute('select postgis_full_version()').fetchone()[0])"
       - name: Tests
         working-directory: backend
         run: python -m pytest -q --ignore tests/test_api.py --ignore tests/test_assistant.py
